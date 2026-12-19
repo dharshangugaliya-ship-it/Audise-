@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AUDISE Bridge</title>
+    <style>
+      body { font-family: system-ui, sans-serif; width: 260px; margin: 0; padding: 14px; background: #0B0F14; color: #F1F5F9; }
+      h1 { font-size: 14px; margin: 0 0 6px; }
+      p { font-size: 12px; color: #94A3B8; line-height: 1.45; margin: 0 0 12px; }
+      .status { font-size: 12px; padding: 8px 10px; border-radius: 6px; background: #121821; border: 1px solid #1E293B; margin-bottom: 10px; }
+      button { width: 100%; border: 0; border-radius: 6px; padding: 8px 10px; background: #2563EB; color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; }
+      button:hover { background: #1D4ED8; }
+    </style>
+  </head>
+  <body>
+    <h1>AUDISE ChatGPT Bridge</h1>
+    <p>Uses your existing signed-in ChatGPT tab. No passwords or API keys are stored.</p>
+    <div id="status" class="status">Checking ChatGPT tab...</div>
+    <button id="open-btn" type="button">Open ChatGPT</button>
+    <script src="popup.js"></script>
+  </body>
+</html>

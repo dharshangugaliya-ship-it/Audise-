@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#0F172A"/>
+  <rect x="20" y="20" width="472" height="472" rx="96" stroke="#1E293B" stroke-width="4"/>
+  <!-- Stylized geometric acoustic A / soundwave mark -->
+  <path d="M168 360L256 144L344 360" stroke="#F8FAFC" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M204 288H308" stroke="#3B82F6" stroke-width="26" stroke-linecap="round"/>
+  <path d="M124 226C110 248 110 278 124 300" stroke="#60A5FA" stroke-width="18" stroke-linecap="round" opacity="0.85"/>
+  <path d="M388 226C402 248 402 278 388 300" stroke="#60A5FA" stroke-width="18" stroke-linecap="round" opacity="0.85"/>
+</svg>

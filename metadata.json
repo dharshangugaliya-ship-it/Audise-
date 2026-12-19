@@ -1,0 +1,6 @@
+{
+  "name": "AUDISE",
+  "description": "Context-aware desktop AI companion PWA with offline-first conversation storage, local text-to-speech reading, and a modular ChatGPT browser extension bridge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
