@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "AUDISE ChatGPT Bridge",
-  "version": "0.2.0",
-  "description": "Connects the AUDISE PWA to your existing signed-in ChatGPT tab without passwords or API keys.",
+  "version": "0.3.0",
+  "description": "Connects AUDISE to your signed-in ChatGPT tab and adds a floating Quick Ask & Math Solver symbol on browser pages.",
   "permissions": ["tabs", "storage", "scripting"],
   "host_permissions": [
     "https://chatgpt.com/*",
@@ -30,6 +30,15 @@
         "https://chat.openai.com/*"
       ],
       "js": ["content-chatgpt.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "exclude_matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": ["content-widget.js"],
       "run_at": "document_idle"
     }
   ],

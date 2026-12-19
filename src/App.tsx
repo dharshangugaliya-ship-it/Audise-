@@ -10,6 +10,7 @@ import {
   Copy,
   Download,
   Menu,
+  MessageCircleQuestion,
   Moon,
   RefreshCw,
   Sun,
@@ -58,6 +59,7 @@ import { ContextDrawer } from './components/ContextDrawer';
 import { CaptureResponseModal } from './components/CaptureResponseModal';
 import { SplitCompanionPane } from './components/SplitCompanionPane';
 import { SettingsModal } from './components/SettingsModal';
+import { QuickAskModal } from './components/QuickAskModal';
 import { PWAInstallButton } from './components/PWAInstallButton';
 
 export default function App() {
@@ -82,6 +84,7 @@ export default function App() {
 
   const [contextDrawerOpen, setContextDrawerOpen] = useState(false);
   const [captureModalOpen, setCaptureModalOpen] = useState(false);
+  const [quickAskOpen, setQuickAskOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [attachedContext, setAttachedContext] = useState<ContextAttachment | null>(null);
 
@@ -253,6 +256,7 @@ export default function App() {
       if (e.key === 'Escape') {
         setContextDrawerOpen(false);
         setCaptureModalOpen(false);
+        setQuickAskOpen(false);
         setSettingsOpen(false);
         setMobileSidebarOpen(false);
         return;
@@ -362,7 +366,8 @@ export default function App() {
   const handleSendOrQueue = async (
     rawPrompt: string,
     overrideContext?: ContextAttachment,
-    fromQueueId?: string
+    fromQueueId?: string,
+    outboundPromptOverride?: string
   ) => {
     const contextToUse = overrideContext ?? attachedContext ?? undefined;
     const now = new Date().toISOString();
@@ -388,7 +393,10 @@ export default function App() {
 
     setIsSubmitting(true);
     setStreamingText('');
-    const formattedPrompt = buildPromptWithContext(rawPrompt, contextToUse);
+    const formattedPrompt = buildPromptWithContext(
+      outboundPromptOverride ?? rawPrompt,
+      contextToUse
+    );
 
     try {
       const result = await provider.sendPrompt({
@@ -1090,7 +1098,31 @@ export default function App() {
         </div>
       )}
 
+      {/* Floating Quick Ask & Math Solver shortcut symbol */}
+      <button
+        type="button"
+        onClick={() => setQuickAskOpen(true)}
+        aria-label="Open Quick Ask and Math Solver"
+        title="Quick Ask & Math Solver"
+        className={`fixed z-30 bottom-[180px] sm:bottom-[168px] ${
+          isSplit ? 'right-5 lg:right-[calc(42%+20px)]' : 'right-5'
+        } inline-flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg hover:bg-blue-700 hover:scale-105 active:scale-95 transition-all duration-150`}
+      >
+        <MessageCircleQuestion className="h-5 w-5" />
+      </button>
+
       {/* Drawers & Modals */}
+      <QuickAskModal
+        open={quickAskOpen}
+        connectivity={connectivity}
+        isSubmitting={isSubmitting}
+        onClose={() => setQuickAskOpen(false)}
+        onOpenChatGPT={handleOpenChatGPT}
+        onSubmitPrompt={(rawQuestion, styledPrompt) => {
+          handleSendOrQueue(rawQuestion, undefined, undefined, styledPrompt);
+        }}
+      />
+
       <ContextDrawer
         open={contextDrawerOpen}
         currentContext={attachedContext}

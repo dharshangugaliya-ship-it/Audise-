@@ -1,11 +1,12 @@
 import type { SentenceSegment } from '../types';
+import { humanizeMathForSpeech } from './tutorPrompt';
 
 /**
- * Strips markdown formatting markers solely for spoken TTS output.
- * Never mutates the original stored response text.
+ * Strips markdown formatting markers and humanizes math notation solely for
+ * spoken TTS output. Never mutates the original stored response text.
  */
 export function cleanTextForSpeech(input: string): string {
-  return input
+  const stripped = input
     // Inline code backticks: keep inner identifier readable
     .replace(/`([^`]+)`/g, '$1')
     // Links: [label](url) -> label
@@ -26,6 +27,8 @@ export function cleanTextForSpeech(input: string): string {
     // Collapse excess whitespace
     .replace(/\s+/g, ' ')
     .trim();
+
+  return humanizeMathForSpeech(stripped);
 }
 
 const ABBREVIATIONS = new Set([
