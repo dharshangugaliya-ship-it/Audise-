@@ -366,6 +366,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 <span>Open in Chrome or Edge on Windows 10 and choose Install AUDISE from the address bar icon.</span>
               )}
 
+              <a
+                href="./audise-extension.zip"
+                download="audise-extension.zip"
+                className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 dark:border-slate-700 px-3 py-2 font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+              >
+                <Download className="h-3.5 w-3.5" />
+                Download ChatGPT extension (.zip)
+              </a>
+
               {pwaUpdateAvailable && (
                 <button
                   type="button"

@@ -1,13 +1,15 @@
 {
   "manifest_version": 3,
   "name": "AUDISE ChatGPT Bridge",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Connects the AUDISE PWA to your existing signed-in ChatGPT tab without passwords or API keys.",
-  "permissions": ["tabs", "storage"],
+  "permissions": ["tabs", "storage", "scripting"],
   "host_permissions": [
     "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
     "http://localhost:3000/*",
-    "https://*.github.io/*"
+    "https://*.github.io/*",
+    "https://*.run.app/*"
   ],
   "background": {
     "service_worker": "background.js"
@@ -16,13 +18,17 @@
     {
       "matches": [
         "http://localhost:3000/*",
-        "https://*.github.io/*"
+        "https://*.github.io/*",
+        "https://*.run.app/*"
       ],
       "js": ["content-audise.js"],
       "run_at": "document_idle"
     },
     {
-      "matches": ["https://chatgpt.com/*"],
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
       "js": ["content-chatgpt.js"],
       "run_at": "document_idle"
     }

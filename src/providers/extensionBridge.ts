@@ -128,7 +128,8 @@ export class ChatGPTExtensionAdapter implements AIProviderAdapter {
         tabOpen?: boolean;
         authenticated?: boolean;
         reachable?: boolean;
-      }>('AUDISE_PING', {}, 1200);
+        detail?: string;
+      }>('AUDISE_PING', {}, 3500);
 
       if (pong.reachable === false) {
         return {
@@ -138,7 +139,8 @@ export class ChatGPTExtensionAdapter implements AIProviderAdapter {
           tabOpen: pong.tabOpen,
           authenticated: pong.authenticated,
           lastCheckedAt: now,
-          detail: 'Extension is installed, but ChatGPT could not be reached.',
+          detail:
+            pong.detail || 'Extension is installed, but ChatGPT could not be reached.',
         };
       }
 
@@ -150,7 +152,8 @@ export class ChatGPTExtensionAdapter implements AIProviderAdapter {
           tabOpen: pong.tabOpen,
           authenticated: false,
           lastCheckedAt: now,
-          detail: 'Please sign in to ChatGPT in your Chrome or Edge tab.',
+          detail:
+            pong.detail || 'Please sign in to ChatGPT in your Chrome or Edge tab.',
         };
       }
 
@@ -161,14 +164,16 @@ export class ChatGPTExtensionAdapter implements AIProviderAdapter {
         tabOpen: pong.tabOpen ?? true,
         authenticated: true,
         lastCheckedAt: now,
-        detail: 'Authenticated ChatGPT session detected via extension.',
+        detail:
+          pong.detail || 'Authenticated ChatGPT session detected via extension.',
       };
     } catch {
       return {
         code: 'extension_missing',
         providerName: 'ChatGPT',
         lastCheckedAt: now,
-        detail: 'AUDISE browser extension was not detected in this browser tab.',
+        detail:
+          'AUDISE browser extension was not detected in this tab. Load the extension folder, refresh this page, or use Copy & Open ChatGPT instead.',
       };
     }
   }

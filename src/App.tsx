@@ -158,6 +158,23 @@ export default function App() {
     refreshProviderStatus();
   }, [browserOnline, refreshProviderStatus]);
 
+  useEffect(() => {
+    const onFocus = () => {
+      refreshProviderStatus();
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        refreshProviderStatus();
+      }
+    };
+    window.addEventListener('focus', onFocus);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('focus', onFocus);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [refreshProviderStatus]);
+
   const connectivity = useMemo(
     () => evaluateConnectivity(browserOnline, providerState),
     [browserOnline, providerState]
@@ -507,9 +524,14 @@ export default function App() {
   const handleOpenChatGPT = async () => {
     const focused = await provider.openProviderTab?.();
     if (!focused) {
-      showToast(
-        'Extension not detected. Open https://chatgpt.com in Chrome or Edge and snap it beside AUDISE.'
-      );
+      const link = document.createElement('a');
+      link.href = 'https://chatgpt.com/';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Opened ChatGPT in a new tab. Copy the reply back here to listen offline.');
     }
   };
 
@@ -1043,6 +1065,8 @@ export default function App() {
               <div className="flex-1 min-w-0 lg:min-w-[280px] lg:h-full overflow-y-auto border-t lg:border-t-0 border-slate-200 dark:border-slate-800">
                 <SplitCompanionPane
                   connectivity={connectivity}
+                  providerDetail={providerState.detail}
+                  extensionVersion={providerState.extensionVersion}
                   onRefreshStatus={refreshProviderStatus}
                   onOpenChatGPT={handleOpenChatGPT}
                   onCaptureResponse={({ question, response }) =>

@@ -3,18 +3,10 @@ const openBtn = document.getElementById('open-btn');
 
 chrome.runtime.sendMessage({ type: 'AUDISE_PING' }, (res) => {
   if (chrome.runtime.lastError || !res) {
-    statusEl.textContent = 'Extension worker unavailable.';
+    statusEl.textContent = 'Extension worker unavailable. Reload the extension in chrome://extensions.';
     return;
   }
-  if (!res.tabOpen) {
-    statusEl.textContent = 'No ChatGPT tab open. Click below to launch it.';
-    return;
-  }
-  if (!res.authenticated) {
-    statusEl.textContent = 'ChatGPT tab is open, but sign-in is required.';
-    return;
-  }
-  statusEl.textContent = 'Connected to signed-in ChatGPT tab.';
+  statusEl.textContent = res.detail || (res.authenticated ? 'Connected to signed-in ChatGPT tab.' : 'Not connected yet.');
 });
 
 openBtn.addEventListener('click', () => {
