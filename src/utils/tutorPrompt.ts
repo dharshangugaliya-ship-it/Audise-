@@ -1,4 +1,4 @@
-export type ExplanationStyle = 'math-tutor' | 'friendly' | 'direct';
+export type ExplanationStyle = 'friendly' | 'direct';
 
 export interface ExplanationStyleOption {
   id: ExplanationStyle;
@@ -7,11 +7,6 @@ export interface ExplanationStyleOption {
 }
 
 export const EXPLANATION_STYLES: ExplanationStyleOption[] = [
-  {
-    id: 'math-tutor',
-    label: 'Math solver (friendly)',
-    shortHint: 'Step-by-step reasoning explained in plain, everyday words.',
-  },
   {
     id: 'friendly',
     label: 'Friendly explanation',
@@ -37,16 +32,6 @@ export function buildStyledPrompt(
 
   if (style === 'direct') {
     return question;
-  }
-
-  if (style === 'math-tutor') {
-    return [
-      'Please act like a warm, patient human math tutor talking directly to a friend.',
-      'Solve and fully explain this question in plain, conversational English.',
-      'Do not just list dry equations or robotic steps: explain the intuition and why each step makes sense, write out math symbols smoothly in words where helpful so it sounds natural when read aloud, avoid raw LaTeX formatting (no backslashes or dollar signs), and end with a clear, encouraging summary of the final answer.',
-      '',
-      `Question: ${question}`,
-    ].join('\n');
   }
 
   return [

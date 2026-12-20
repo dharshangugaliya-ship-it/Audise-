@@ -1098,12 +1098,12 @@ export default function App() {
         </div>
       )}
 
-      {/* Floating Quick Ask & Math Solver shortcut symbol */}
+      {/* Floating Quick Ask shortcut symbol */}
       <button
         type="button"
         onClick={() => setQuickAskOpen(true)}
-        aria-label="Open Quick Ask and Math Solver"
-        title="Quick Ask & Math Solver"
+        aria-label="Open Quick Ask"
+        title="Quick Ask"
         className={`fixed z-30 bottom-[180px] sm:bottom-[168px] ${
           isSplit ? 'right-5 lg:right-[calc(42%+20px)]' : 'right-5'
         } inline-flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg hover:bg-blue-700 hover:scale-105 active:scale-95 transition-all duration-150`}

@@ -6,10 +6,10 @@ test('buildStyledPrompt returns exact text for direct mode', () => {
   assert.equal(buildStyledPrompt('  What is 2+2?  ', 'direct'), 'What is 2+2?');
 });
 
-test('buildStyledPrompt wraps math-tutor prompts with friendly conversational guidance', () => {
-  const prompt = buildStyledPrompt('Solve 2x + 5 = 15', 'math-tutor');
-  assert.ok(prompt.includes('warm, patient human math tutor'));
-  assert.ok(prompt.includes('Solve 2x + 5 = 15'));
+test('buildStyledPrompt wraps friendly prompts with warm conversational guidance', () => {
+  const prompt = buildStyledPrompt('How do solar panels work?', 'friendly');
+  assert.ok(prompt.includes('friendly, thoughtful human'));
+  assert.ok(prompt.includes('How do solar panels work?'));
 });
 
 test('humanizeMathForSpeech converts LaTeX and math symbols into spoken English', () => {

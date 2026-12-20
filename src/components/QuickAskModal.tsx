@@ -25,7 +25,7 @@ export const QuickAskModal: React.FC<QuickAskModalProps> = ({
   onOpenChatGPT,
 }) => {
   const [question, setQuestion] = useState('');
-  const [style, setStyle] = useState<ExplanationStyle>('math-tutor');
+  const [style, setStyle] = useState<ExplanationStyle>('friendly');
   const [showPreview, setShowPreview] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -68,7 +68,7 @@ export const QuickAskModal: React.FC<QuickAskModalProps> = ({
               id="quick-ask-title"
               className="font-display text-base font-semibold text-slate-900 dark:text-slate-50"
             >
-              Quick Ask &amp; Math Solver
+              Quick Ask
             </h2>
             <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
               {connectivity.canSubmitLive
@@ -89,23 +89,19 @@ export const QuickAskModal: React.FC<QuickAskModalProps> = ({
         <form onSubmit={handleSubmit} className="space-y-4 p-5">
           {/* Style switcher */}
           <div className="space-y-1.5">
-            <div className="grid grid-cols-3 gap-1 rounded-lg bg-slate-100 dark:bg-slate-900 p-1">
+            <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-100 dark:bg-slate-900 p-1">
               {EXPLANATION_STYLES.map((opt) => (
                 <button
                   key={opt.id}
                   type="button"
                   onClick={() => setStyle(opt.id)}
-                  className={`rounded-md px-2 py-1.5 text-[11px] font-medium transition-colors whitespace-nowrap truncate ${
+                  className={`rounded-md px-2 py-1.5 text-xs font-medium transition-colors whitespace-nowrap truncate ${
                     style === opt.id
                       ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-800 dark:text-slate-50'
                       : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                   }`}
                 >
-                  {opt.id === 'math-tutor'
-                    ? 'Math solver'
-                    : opt.id === 'friendly'
-                    ? 'Friendly'
-                    : 'As typed'}
+                  {opt.id === 'friendly' ? 'Friendly explanation' : 'As typed'}
                 </button>
               ))}
             </div>
@@ -119,7 +115,7 @@ export const QuickAskModal: React.FC<QuickAskModalProps> = ({
               htmlFor="quick-ask-input"
               className="block text-xs font-medium text-slate-700 dark:text-slate-300"
             >
-              Type your math problem or question
+              Type your question
             </label>
             <textarea
               id="quick-ask-input"
@@ -133,7 +129,7 @@ export const QuickAskModal: React.FC<QuickAskModalProps> = ({
                   handleSubmit(e);
                 }
               }}
-              placeholder="e.g., Solve 3x + 7 = 22 and explain why each step works..."
+              placeholder="Ask anything and hear it explained in plain, friendly language..."
               className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#121821] p-3 text-sm leading-relaxed text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
             />
           </div>

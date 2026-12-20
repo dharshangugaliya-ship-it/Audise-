@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "AUDISE ChatGPT Bridge",
-  "version": "0.3.0",
-  "description": "Connects AUDISE to your signed-in ChatGPT tab and adds a floating Quick Ask & Math Solver symbol on browser pages.",
+  "version": "0.3.1",
+  "description": "Connects AUDISE to your signed-in ChatGPT tab and adds a floating Quick Ask symbol on browser pages.",
   "permissions": ["tabs", "storage", "scripting"],
   "host_permissions": [
     "https://chatgpt.com/*",

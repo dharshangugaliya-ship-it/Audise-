@@ -1,4 +1,4 @@
-// AUDISE Floating Quick-Ask & Friendly Math Solver Widget (v0.3.0)
+// AUDISE Floating Quick-Ask Widget (v0.3.1)
 // Injects a small, non-intrusive floating "A" symbol on Chrome/Edge webpage tabs.
 // Uses closed/isolated Shadow DOM so webpage CSS never breaks the widget or vice versa.
 // NOTE: Browser extensions float over Chrome/Edge webpages — not over separate native Windows apps.
@@ -89,10 +89,10 @@
     </div>
     <div class="body">
       <div class="modes">
-        <button class="mode-btn active" id="mode-math" type="button">Math solver</button>
-        <button class="mode-btn" id="mode-friendly" type="button">Friendly</button>
+        <button class="mode-btn active" id="mode-friendly" type="button">Friendly</button>
+        <button class="mode-btn" id="mode-direct" type="button">As typed</button>
       </div>
-      <textarea id="question" placeholder="Type a math problem or question..."></textarea>
+      <textarea id="question" placeholder="Type your question..."></textarea>
       <div class="actions">
         <button class="btn btn-ghost hidden" id="speak-btn" type="button">Read aloud</button>
         <button class="btn btn-ghost hidden" id="stop-btn" type="button">Stop</button>
@@ -106,7 +106,7 @@
   const fab = document.createElement('button');
   fab.className = 'fab';
   fab.type = 'button';
-  fab.title = 'AUDISE Quick Ask & Math Solver';
+  fab.title = 'AUDISE Quick Ask';
   fab.setAttribute('aria-label', 'Open AUDISE Quick Ask');
   fab.textContent = 'A';
 
@@ -114,11 +114,11 @@
   shadow.appendChild(fab);
   document.documentElement.appendChild(host);
 
-  let mode = 'math-tutor';
+  let mode = 'friendly';
   let lastAnswer = '';
 
-  const modeMathBtn = shadow.getElementById('mode-math');
   const modeFriendlyBtn = shadow.getElementById('mode-friendly');
+  const modeDirectBtn = shadow.getElementById('mode-direct');
   const questionEl = shadow.getElementById('question');
   const askBtn = shadow.getElementById('ask-btn');
   const speakBtn = shadow.getElementById('speak-btn');
@@ -150,14 +150,8 @@
   }
 
   function buildPrompt(raw) {
-    if (mode === 'math-tutor') {
-      return [
-        'Please act like a warm, patient human math tutor talking to a friend.',
-        'Solve and fully explain this question in plain, conversational English.',
-        'Explain why each step makes sense, write math smoothly in words so it sounds natural out loud (no backslashes or dollar signs), and end with a friendly summary of the final answer.',
-        '',
-        'Question: ' + raw,
-      ].join('\n');
+    if (mode === 'direct') {
+      return raw;
     }
     return [
       'Please explain this like a friendly, thoughtful human talking to a friend.',
@@ -180,15 +174,15 @@
     host.remove();
   });
 
-  modeMathBtn.addEventListener('click', () => {
-    mode = 'math-tutor';
-    modeMathBtn.classList.add('active');
-    modeFriendlyBtn.classList.remove('active');
-  });
   modeFriendlyBtn.addEventListener('click', () => {
     mode = 'friendly';
     modeFriendlyBtn.classList.add('active');
-    modeMathBtn.classList.remove('active');
+    modeDirectBtn.classList.remove('active');
+  });
+  modeDirectBtn.addEventListener('click', () => {
+    mode = 'direct';
+    modeDirectBtn.classList.add('active');
+    modeFriendlyBtn.classList.remove('active');
   });
 
   speakBtn.addEventListener('click', () => {
